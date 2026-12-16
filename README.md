@@ -17,14 +17,14 @@ A professional educational tool for understanding Cyclic Redundancy Check (CRC) 
 
 ## Features
 
-- **Professional GUI Application**: User-friendly tkinter-based interface for interactive CRC simulation
+- **Modern Dark UI**: Sleek Obsidian Dark & Crimson Red `tkinter` interface with clean typography (`Segoe UI` & `Consolas`)
 - **Multiple CRC Polynomials**: Support for CRC-3, CRC-4, CRC-8, and CRC-16
 - **Comprehensive Testing Modes**:
   - Custom data input with error simulation
   - Random data generation with configurable errors
   - Burst error detection testing
   - Polynomial comparison for different scenarios
-- **Step-by-Step Visualization**: Traditional long division format showing the CRC calculation process
+- **Step-by-Step Visualization**: Traditional long division format showing the CRC calculation process, with a one-click **Clear Results** button and clean single-scenario output
 - **Command-Line Interface**: Demo scripts for automated testing and demonstration
 - **Standalone Executable**: Pre-built Windows executable included (no Python installation required)
 
@@ -76,10 +76,10 @@ cd "Cyclic Redundancy Check (CRC) Code Simulator/CRC_CodeSimulator"
 
 2. Run the GUI:
 ```bash
-# Windows
-run_gui.bat
+# Windows (one-click launcher from project root)
+Run_CRC_Simulator.bat
 
-# Or using Python directly
+# Or from CRC_CodeSimulator/
 python launch_gui.py
 ```
 
@@ -99,7 +99,7 @@ pyinstaller CRC_Simulator.spec
 
 ### Using the GUI
 
-The GUI provides six main tabs:
+The GUI provides five main tabs:
 
 #### 1. CRC Overview Tab
 - Educational content explaining what CRC is

@@ -16,7 +16,7 @@ class CompleteCRCGUI:
         self.root = root
         self.root.title("CRC Code Simulator // Developer Edition")
         self.root.geometry("1600x900")
-        self.root.configure(bg='#e0f2fe')  # Light blue background like the image
+        self.root.configure(bg='#0f172a')  # Light blue background like the image
         self.root.minsize(1400, 800)
         
         self.simulator = CRCSimulator(polynomial="10011")
@@ -32,28 +32,28 @@ class CompleteCRCGUI:
         
         # Light blue/white theme matching the image
         colors = {
-            'primary': '#3b82f6',           # Light blue like header
+            'primary': '#38bdf8',           # Light blue like header
             'primary_dark': '#2563eb',      # Darker blue
             'primary_light': '#60a5fa',     # Lighter blue
             'secondary': '#94a3b8',         # Light gray
-            'secondary_dark': '#64748b',    # Medium gray
-            'success': '#10b981',           # Green
+            'secondary_dark': '#94a3b8',    # Medium gray
+            'success': '#34d399',           # Green
             'success_dark': '#059669',      # Darker green
-            'error': '#ef4444',             # Red
+            'error': '#f87171',             # Red
             'error_dark': '#dc2626',        # Darker red
-            'warning': '#f59e0b',           # Amber
-            'bg': '#e0f2fe',                # Light blue background
-            'bg_alt': '#f0f9ff',            # Very light blue
-            'bg_card': '#ffffff',           # White cards
-            'bg_input': '#f0f9ff',          # Light blue input background
-            'text': '#1e293b',              # Dark text
-            'text_light': '#64748b',        # Medium gray text
+            'warning': '#fbbf24',           # Amber
+            'bg': '#0f172a',                # Light blue background
+            'bg_alt': '#0b1120',            # Very light blue
+            'bg_card': '#1e293b',           # White cards
+            'bg_input': '#0b1120',          # Light blue input background
+            'text': '#f1f5f9',              # Dark text
+            'text_light': '#94a3b8',        # Medium gray text
             'border': '#bfdbfe',            # Light blue border
-            'border_highlight': '#3b82f6',  # Blue highlight
+            'border_highlight': '#38bdf8',  # Blue highlight
             'shadow': '#93c5fd',            # Light blue shadow
-            'accent': '#8b5cf6',            # Purple accent
-            'code_bg': '#f0f9ff',           # Light blue code background
-            'code_text': '#1e293b'          # Dark code text
+            'accent': '#a78bfa',            # Purple accent
+            'code_bg': '#0b1120',           # Light blue code background
+            'code_text': '#f1f5f9'          # Dark code text
         }
         
         # Enhanced card styling with subtle border
@@ -62,60 +62,54 @@ class CompleteCRCGUI:
                            relief='flat',
                            borderwidth=1)
         
-        # Enhanced button styling with light blue theme
+        # Enhanced button styling with dark crimson theme
         self.style.configure('Primary.TButton',
-                           font=('JetBrains Mono', 10, 'bold'),
-                           padding=[20, 12],
-                           background=colors['primary'],
+                           font=('Segoe UI', 10, 'bold'),
+                           padding=[20, 11],
+                           background='#e11d48',
                            foreground='#ffffff',
-                           borderwidth=1,
-                           relief='solid',
+                           borderwidth=0,
+                           relief='flat',
                            focuscolor='none')
         
         self.style.configure('Success.TButton',
-                           font=('JetBrains Mono', 10, 'bold'),
-                           padding=[20, 12],
-                           background=colors['success'],
+                           font=('Segoe UI', 10, 'bold'),
+                           padding=[20, 11],
+                           background='#059669',
                            foreground='#ffffff',
-                           borderwidth=1,
-                           relief='solid',
+                           borderwidth=0,
+                           relief='flat',
                            focuscolor='none')
         
         self.style.configure('Secondary.TButton',
-                           font=('JetBrains Mono', 10),
+                           font=('Segoe UI', 10, 'bold'),
                            padding=[18, 10],
-                           background=colors['secondary'],
-                           foreground='#ffffff',
-                           borderwidth=1,
-                           relief='solid',
+                           background='#334155',
+                           foreground='#f1f5f9',
+                           borderwidth=0,
+                           relief='flat',
                            focuscolor='none')
         
-        # Enhanced button hover and pressed states with professional feedback
+        # Enhanced button hover and pressed states
         self.style.map('Primary.TButton',
-                       background=[('active', colors['primary_light']),
-                                  ('pressed', colors['primary_dark'])],
-                       bordercolor=[('active', colors['primary_light']),
-                                   ('pressed', colors['primary_dark'])])
+                       background=[('active', '#f43f5e'),
+                                  ('pressed', '#be123c')])
         self.style.map('Success.TButton',
-                       background=[('active', '#34d399'),
-                                  ('pressed', colors['success_dark'])],
-                       bordercolor=[('active', '#34d399'),
-                                   ('pressed', colors['success_dark'])])
+                       background=[('active', '#10b981'),
+                                  ('pressed', '#047857')])
         self.style.map('Secondary.TButton',
-                       background=[('active', colors['secondary_dark']),
-                                  ('pressed', '#475569')],
-                       bordercolor=[('active', colors['border_highlight']),
-                                   ('pressed', colors['border'])])
+                       background=[('active', '#475569'),
+                                  ('pressed', '#1e293b')])
         
         # Enhanced label styling with professional light theme
         self.style.configure('Title.TLabel',
                            font=('JetBrains Mono', 28, 'bold'),
-                           background='#ffffff',
+                           background='#1e293b',
                            foreground=colors['text'])
         
         self.style.configure('Subtitle.TLabel',
                            font=('JetBrains Mono', 11),
-                           background='#ffffff',
+                           background='#1e293b',
                            foreground=colors['text_light'])
         
         self.style.configure('Header.TLabel',
@@ -141,7 +135,7 @@ class CompleteCRCGUI:
                            relief='solid',
                            padding=10,
                            foreground=colors['text'],
-                           insertbackground='#1e293b')  # Dark cursor for visibility
+                           insertbackground='#f1f5f9')  # Dark cursor for visibility
         
         self.style.map('Modern.TEntry',
                        bordercolor=[('focus', colors['border_highlight']),
@@ -149,25 +143,37 @@ class CompleteCRCGUI:
                        fieldbackground=[('focus', colors['bg_input']),
                                       ('!focus', colors['bg_input'])])
         
-        # Enhanced notebook styling with light blue theme
+        # Enhanced notebook styling with dark obsidian + crimson theme
         self.style.configure('Modern.TNotebook',
                            background=colors['bg_alt'],
                            borderwidth=0,
                            tabposition='n')
         
         self.style.configure('Modern.TNotebook.Tab',
-                           font=('JetBrains Mono', 10, 'bold'),
-                           padding=[25, 12],
-                           background='#e5e7eb',
-                           foreground=colors['text_light'],
+                           font=('Segoe UI', 10, 'bold'),
+                           padding=[22, 12],
+                           background='#111827',
+                           foreground='#94a3b8',
                            borderwidth=0,
                            focuscolor='none')
         
         self.style.map('Modern.TNotebook.Tab',
                        background=[('selected', colors['bg_card']),
-                                 ('active', '#d1d5db')],
-                       foreground=[('selected', colors['primary']),
-                                 ('active', colors['text'])])
+                                 ('active', '#1f2937')],
+                       foreground=[('selected', '#f43f5e'),
+                                 ('active', '#f8fafc')])
+
+        # Dark scrollbar styling
+        self.style.configure('Vertical.TScrollbar',
+                           background='#090d16',
+                           troughcolor='#111827',
+                           bordercolor='#1e293b',
+                           arrowcolor='#e11d48',
+                           darkcolor='#090d16',
+                           lightcolor='#1e293b')
+        self.style.map('Vertical.TScrollbar',
+                       background=[('active', '#1f2937'),
+                                  ('pressed', '#e11d48')])
     
     def create_main_interface(self):
         """Create complete interface with light blue theme matching image"""
@@ -175,11 +181,11 @@ class CompleteCRCGUI:
         self.create_header()
         
         # Main content - two column layout with light blue theme
-        main_container = tk.Frame(self.root, bg='#e0f2fe')
+        main_container = tk.Frame(self.root, bg='#0f172a')
         main_container.pack(fill=tk.BOTH, expand=True, padx=15, pady=10)
         
         # Left panel - Notebook (tabs)
-        left_panel = tk.Frame(main_container, bg='#e0f2fe')
+        left_panel = tk.Frame(main_container, bg='#0f172a')
         left_panel.pack(side=tk.LEFT, fill=tk.BOTH, expand=True, padx=(0, 8))
         
         # Create notebook for tabs
@@ -192,13 +198,12 @@ class CompleteCRCGUI:
         self.create_random_data_tab()
         self.create_burst_error_tab()
         self.create_polynomial_test_tab()
-        self.create_all_scenarios_tab()
         
         # Set default tab
         self.notebook.select(0)
         
         # Right panel - Results
-        right_panel = tk.Frame(main_container, bg='#e0f2fe')
+        right_panel = tk.Frame(main_container, bg='#0f172a')
         right_panel.pack(side=tk.RIGHT, fill=tk.BOTH, expand=True, padx=(8, 0))
         
         # Results panel (right side)
@@ -206,20 +211,24 @@ class CompleteCRCGUI:
     
     def create_crc_overview_tab(self):
         """CRC overview tab with educational content"""
-        tab = tk.Frame(self.notebook, bg='#e0f2fe', padx=25, pady=25)
+        tab = tk.Frame(self.notebook, bg='#0f172a', padx=25, pady=25)
         self.notebook.add(tab, text="CRC_OVERVIEW")
         
         # Scrollable frame for content
-        canvas = tk.Canvas(tab, bg='#e0f2fe', highlightthickness=0)
+        canvas = tk.Canvas(tab, bg='#0f172a', highlightthickness=0)
         scrollbar = ttk.Scrollbar(tab, orient="vertical", command=canvas.yview)
-        scrollable_frame = tk.Frame(canvas, bg='#e0f2fe')
+        scrollable_frame = tk.Frame(canvas, bg='#0f172a')
         
         scrollable_frame.bind(
             "<Configure>",
             lambda e: canvas.configure(scrollregion=canvas.bbox("all"))
         )
         
-        canvas.create_window((0, 0), window=scrollable_frame, anchor="nw")
+        canvas_window = canvas.create_window((0, 0), window=scrollable_frame, anchor="nw")
+        canvas.bind(
+            "<Configure>",
+            lambda e: canvas.itemconfig(canvas_window, width=e.width)
+        )
         canvas.configure(yscrollcommand=scrollbar.set)
         
         canvas.pack(side="left", fill="both", expand=True)
@@ -298,86 +307,85 @@ class CompleteCRCGUI:
     
     def _add_overview_section(self, parent, title, description, points):
         """Helper to add overview sections"""
-        section_frame = tk.Frame(parent, bg='#ffffff', relief='flat', borderwidth=1, padx=25, pady=20)
+        section_frame = tk.Frame(parent, bg='#1e293b', relief='flat', borderwidth=1, padx=25, pady=20)
         section_frame.pack(fill=tk.X, pady=(0, 15))
         
         # Title
         tk.Label(section_frame, text=title,
-                font=('JetBrains Mono', 14, 'bold'),
-                bg='#ffffff', fg='#2563eb').pack(anchor='w', pady=(0, 10))
+                font=('Segoe UI', 13, 'bold'),
+                bg='#1e293b', fg='#f43f5e').pack(anchor='w', pady=(0, 8))
         
         # Description
         tk.Label(section_frame, text=description,
-                font=('JetBrains Mono', 10),
-                bg='#ffffff', fg='#1e293b',
-                wraplength=1200).pack(anchor='w', pady=(0, 15))
+                font=('Segoe UI', 10),
+                bg='#1e293b', fg='#f1f5f9',
+                wraplength=600,
+                justify=tk.LEFT).pack(anchor='w', pady=(0, 12))
         
         # Points as paragraph
         paragraph_text = " ".join(points)
         point_label = tk.Label(section_frame, text=paragraph_text,
-                font=('JetBrains Mono', 10),
-                bg='#ffffff', fg='#64748b',
-                wraplength=1200,
+                font=('Segoe UI', 10),
+                bg='#1e293b', fg='#94a3b8',
+                wraplength=600,
                 justify=tk.LEFT)
         point_label.pack(anchor='w', pady=3)
     
     def create_header(self):
-        """Create dark blue header matching the image design"""
-        header = tk.Frame(self.root, bg='#1e3a8a', height=80)
+        """Create sleek obsidian dark header with crimson red accent"""
+        header = tk.Frame(self.root, bg='#111827', height=76)
         header.pack(fill=tk.X)
         header.pack_propagate(False)
         
-        # Dark blue accent line
-        accent_frame = tk.Frame(header, bg='#1e40af', height=3)
+        # Crimson red accent line
+        accent_frame = tk.Frame(header, bg='#e11d48', height=3)
         accent_frame.pack(fill=tk.X, side=tk.BOTTOM)
         
-        title_frame = tk.Frame(header, bg='#1e3a8a')
-        title_frame.pack(expand=True, fill=tk.BOTH, padx=30)
+        title_frame = tk.Frame(header, bg='#111827')
+        title_frame.pack(expand=True, fill=tk.BOTH, padx=28)
         
-        # Main title matching the image
-        title_container = tk.Frame(title_frame, bg='#1e3a8a')
-        title_container.pack(side=tk.LEFT, pady=(12, 8))
+        # Main title
+        title_container = tk.Frame(title_frame, bg='#111827')
+        title_container.pack(side=tk.LEFT, pady=(14, 10))
         
-        tk.Label(title_container, text="CRC_CODE_SIMULATOR",
-                font=('JetBrains Mono', 18, 'bold'),
-                bg='#1e3a8a', fg='#ffffff').pack(anchor='w')
+        tk.Label(title_container, text="CRC CODE SIMULATOR",
+                font=('Segoe UI', 18, 'bold'),
+                bg='#111827', fg='#f8fafc').pack(anchor='w')
         
-        # Right side - POLY and VALID indicators matching the image
-        status_container = tk.Frame(title_frame, bg='#1e3a8a')
-        status_container.pack(side=tk.RIGHT, pady=(12, 8))
+        # Right side - POLY and status indicators
+        status_container = tk.Frame(title_frame, bg='#111827')
+        status_container.pack(side=tk.RIGHT, pady=(14, 10))
         
-        # POLY indicator
-        self.poly_indicator = tk.Label(status_container, text="POLY: CRC-4",
-                font=('JetBrains Mono', 10, 'bold'),
-                bg='#1e3a8a', fg='#ffffff')
+        self.poly_indicator = tk.Label(status_container, text="POLY: CRC-8",
+                font=('Consolas', 10, 'bold'),
+                bg='#111827', fg='#94a3b8')
         self.poly_indicator.pack(anchor='e')
         
-        # Status indicator
-        self.header_status = tk.Label(status_container, text="[VALID]",
-                font=('JetBrains Mono', 10, 'bold'),
-                bg='#1e3a8a', fg='#10b981')
-        self.header_status.pack(anchor='e', pady=(4, 0))
+        self.header_status = tk.Label(status_container, text="[SYSTEM READY]",
+                font=('Consolas', 10, 'bold'),
+                bg='#111827', fg='#34d399')
+        self.header_status.pack(anchor='e', pady=(3, 0))
     
     def create_custom_data_tab(self):
         """Custom data testing tab with light blue theme"""
-        tab = tk.Frame(self.notebook, bg='#e0f2fe', padx=25, pady=25)
+        tab = tk.Frame(self.notebook, bg='#0f172a', padx=25, pady=25)
         self.notebook.add(tab, text="CUSTOM_DATA")
         
         # White card with light blue theme
-        card = tk.Frame(tab, bg='#ffffff', relief='flat', borderwidth=1, padx=30, pady=25)
+        card = tk.Frame(tab, bg='#1e293b', relief='flat', borderwidth=1, padx=30, pady=25)
         card.pack(fill=tk.BOTH, expand=True)
         
         # Section header with professional styling
-        header_section = tk.Frame(card, bg='#ffffff')
+        header_section = tk.Frame(card, bg='#1e293b')
         header_section.pack(fill=tk.X, pady=(0, 20))
         
         tk.Label(header_section, text="[CUSTOM_DATA_TEST]",
                 font=('JetBrains Mono', 16, 'bold'),
-                bg='#ffffff', fg='#2563eb').pack(side=tk.LEFT)
+                bg='#1e293b', fg='#2563eb').pack(side=tk.LEFT)
         
         tk.Label(header_section, text="// Test your own binary data",
                 font=('JetBrains Mono', 9),
-                bg='#ffffff', fg='#64748b').pack(side=tk.LEFT, padx=(15, 0))
+                bg='#1e293b', fg='#94a3b8').pack(side=tk.LEFT, padx=(15, 0))
         
         # Input fields
         self.create_input_field(card, "Binary Data:", "custom_data", "1011001")
@@ -386,24 +394,24 @@ class CompleteCRCGUI:
         # Polynomial selection with professional styling
         tk.Label(card, text="Generator Polynomial:",
                 font=('JetBrains Mono', 10, 'bold'),
-                bg='#ffffff', fg='#1e293b').pack(anchor='w', pady=(15, 6))
+                bg='#1e293b', fg='#f1f5f9').pack(anchor='w', pady=(15, 6))
         
         # Radio buttons for preset vs custom
         self.custom_poly_mode = tk.StringVar(value="preset")
-        poly_mode_frame = tk.Frame(card, bg='#ffffff')
+        poly_mode_frame = tk.Frame(card, bg='#1e293b')
         poly_mode_frame.pack(anchor='w', pady=(0, 10))
         
         tk.Radiobutton(poly_mode_frame, text="Select Preset", variable=self.custom_poly_mode,
-                      value="preset", bg='#ffffff', fg='#1e293b',
+                      value="preset", bg='#1e293b', fg='#f1f5f9',
                       font=('JetBrains Mono', 9),
                       command=lambda: self.toggle_poly_mode('custom')).pack(side=tk.LEFT, padx=(0, 20))
         tk.Radiobutton(poly_mode_frame, text="Enter Custom", variable=self.custom_poly_mode,
-                      value="custom", bg='#ffffff', fg='#1e293b',
+                      value="custom", bg='#1e293b', fg='#f1f5f9',
                       font=('JetBrains Mono', 9),
                       command=lambda: self.toggle_poly_mode('custom')).pack(side=tk.LEFT)
         
         # Preset dropdown
-        self.custom_poly_preset_frame = tk.Frame(card, bg='#ffffff')
+        self.custom_poly_preset_frame = tk.Frame(card, bg='#1e293b')
         self.custom_poly_preset_frame.pack(anchor='w', pady=(0, 10))
         
         self.custom_poly = tk.StringVar(value="CRC-4 (10011)")
@@ -413,23 +421,23 @@ class CompleteCRCGUI:
                                  state='readonly', width=40)
         self.custom_poly_combo.pack()
         try:
-            self.custom_poly_combo.configure(insertbackground='#1e293b')
+            self.custom_poly_combo.configure(insertbackground='#f1f5f9')
         except:
             pass
         self.custom_poly_combo.bind('<<ComboboxSelected>>', lambda e: self.update_poly('custom'))
         
         # Custom polynomial entry (hidden by default)
-        self.custom_poly_custom_frame = tk.Frame(card, bg='#ffffff')
+        self.custom_poly_custom_frame = tk.Frame(card, bg='#1e293b')
         
         tk.Label(self.custom_poly_custom_frame, text="Custom Polynomial (binary):",
                 font=('JetBrains Mono', 9),
-                bg='#ffffff', fg='#64748b').pack(anchor='w')
+                bg='#1e293b', fg='#94a3b8').pack(anchor='w')
         
         self.custom_poly_entry = tk.Entry(self.custom_poly_custom_frame,
                                          font=('JetBrains Mono', 12),
-                                         bg='#f0f9ff',
-                                         fg='#1e293b',
-                                         insertbackground='#1e293b',
+                                         bg='#0b1120',
+                                         fg='#f1f5f9',
+                                         insertbackground='#f1f5f9',
                                          relief='solid',
                                          borderwidth=1,
                                          width=40)
@@ -440,7 +448,7 @@ class CompleteCRCGUI:
         self.custom_poly_custom_frame.pack_forget()
         
         # Professional buttons
-        btn_frame = tk.Frame(card, bg='#ffffff')
+        btn_frame = tk.Frame(card, bg='#1e293b')
         btn_frame.pack(pady=15)
         
         ttk.Button(btn_frame, text="[RUN_SIMULATION]",
@@ -453,34 +461,34 @@ class CompleteCRCGUI:
     
     def create_random_data_tab(self):
         """Random data testing tab with light blue theme"""
-        tab = tk.Frame(self.notebook, bg='#e0f2fe', padx=25, pady=25)
+        tab = tk.Frame(self.notebook, bg='#0f172a', padx=25, pady=25)
         self.notebook.add(tab, text="RANDOM_DATA")
         
-        card = tk.Frame(tab, bg='#ffffff', relief='flat', borderwidth=1, padx=30, pady=25)
+        card = tk.Frame(tab, bg='#1e293b', relief='flat', borderwidth=1, padx=30, pady=25)
         card.pack(fill=tk.BOTH, expand=True)
         
         # Section header
-        header_section = tk.Frame(card, bg='#ffffff')
+        header_section = tk.Frame(card, bg='#1e293b')
         header_section.pack(fill=tk.X, pady=(0, 20))
         
         tk.Label(header_section, text="[RANDOM_DATA_TEST]",
                 font=('JetBrains Mono', 16, 'bold'),
-                bg='#ffffff', fg='#2563eb').pack(side=tk.LEFT)
+                bg='#1e293b', fg='#2563eb').pack(side=tk.LEFT)
         
         tk.Label(header_section, text="// Generate random binary data for testing",
                 font=('JetBrains Mono', 9),
-                bg='#ffffff', fg='#64748b').pack(side=tk.LEFT, padx=(15, 0))
+                bg='#1e293b', fg='#94a3b8').pack(side=tk.LEFT, padx=(15, 0))
         
         # Data length
         tk.Label(card, text="Data Length (8-32 recommended):",
                 font=('JetBrains Mono', 10, 'bold'),
-                bg='#ffffff', fg='#1e293b').pack(anchor='w', pady=(0, 6))
+                bg='#1e293b', fg='#f1f5f9').pack(anchor='w', pady=(0, 6))
         
         self.random_length = tk.Entry(card, 
                                      font=('JetBrains Mono', 12),
-                                     bg='#f0f9ff',
-                                     fg='#1e293b',
-                                     insertbackground='#1e293b',
+                                     bg='#0b1120',
+                                     fg='#f1f5f9',
+                                     insertbackground='#f1f5f9',
                                      relief='solid',
                                      borderwidth=1,
                                      width=25)
@@ -490,13 +498,13 @@ class CompleteCRCGUI:
         # Number of errors
         tk.Label(card, text="Number of Random Errors (0-5):",
                 font=('JetBrains Mono', 10, 'bold'),
-                bg='#ffffff', fg='#1e293b').pack(anchor='w', pady=(0, 6))
+                bg='#1e293b', fg='#f1f5f9').pack(anchor='w', pady=(0, 6))
         
         self.random_errors = tk.Entry(card,
                                      font=('JetBrains Mono', 12),
-                                     bg='#f0f9ff',
-                                     fg='#1e293b',
-                                     insertbackground='#1e293b',
+                                     bg='#0b1120',
+                                     fg='#f1f5f9',
+                                     insertbackground='#f1f5f9',
                                      relief='solid',
                                      borderwidth=1,
                                      width=25)
@@ -506,24 +514,24 @@ class CompleteCRCGUI:
         # Polynomial
         tk.Label(card, text="Generator Polynomial:",
                 font=('JetBrains Mono', 10, 'bold'),
-                bg='#ffffff', fg='#1e293b').pack(anchor='w', pady=(0, 6))
+                bg='#1e293b', fg='#f1f5f9').pack(anchor='w', pady=(0, 6))
         
         # Radio buttons for preset vs custom
         self.random_poly_mode = tk.StringVar(value="preset")
-        poly_mode_frame = tk.Frame(card, bg='#ffffff')
+        poly_mode_frame = tk.Frame(card, bg='#1e293b')
         poly_mode_frame.pack(anchor='w', pady=(0, 10))
         
         tk.Radiobutton(poly_mode_frame, text="Select Preset", variable=self.random_poly_mode,
-                      value="preset", bg='#ffffff', fg='#1e293b',
+                      value="preset", bg='#1e293b', fg='#f1f5f9',
                       font=('JetBrains Mono', 9),
                       command=lambda: self.toggle_poly_mode('random')).pack(side=tk.LEFT, padx=(0, 20))
         tk.Radiobutton(poly_mode_frame, text="Enter Custom", variable=self.random_poly_mode,
-                      value="custom", bg='#ffffff', fg='#1e293b',
+                      value="custom", bg='#1e293b', fg='#f1f5f9',
                       font=('JetBrains Mono', 9),
                       command=lambda: self.toggle_poly_mode('random')).pack(side=tk.LEFT)
         
         # Preset dropdown
-        self.random_poly_preset_frame = tk.Frame(card, bg='#ffffff')
+        self.random_poly_preset_frame = tk.Frame(card, bg='#1e293b')
         self.random_poly_preset_frame.pack(anchor='w', pady=(0, 10))
         
         self.random_poly = tk.StringVar(value="CRC-3 (1101)")
@@ -533,23 +541,23 @@ class CompleteCRCGUI:
                                  state='readonly', width=40)
         self.random_poly_combo.pack()
         try:
-            self.random_poly_combo.configure(insertbackground='#1e293b')
+            self.random_poly_combo.configure(insertbackground='#f1f5f9')
         except:
             pass
         self.random_poly_combo.bind('<<ComboboxSelected>>', lambda e: self.update_poly('random'))
         
         # Custom polynomial entry (hidden by default)
-        self.random_poly_custom_frame = tk.Frame(card, bg='#ffffff')
+        self.random_poly_custom_frame = tk.Frame(card, bg='#1e293b')
         
         tk.Label(self.random_poly_custom_frame, text="Custom Polynomial (binary):",
                 font=('JetBrains Mono', 9),
-                bg='#ffffff', fg='#64748b').pack(anchor='w')
+                bg='#1e293b', fg='#94a3b8').pack(anchor='w')
         
         self.random_poly_entry = tk.Entry(self.random_poly_custom_frame,
                                          font=('JetBrains Mono', 12),
-                                         bg='#f0f9ff',
-                                         fg='#1e293b',
-                                         insertbackground='#1e293b',
+                                         bg='#0b1120',
+                                         fg='#f1f5f9',
+                                         insertbackground='#f1f5f9',
                                          relief='solid',
                                          borderwidth=1,
                                          width=40)
@@ -560,7 +568,7 @@ class CompleteCRCGUI:
         self.random_poly_custom_frame.pack_forget()
         
         # Professional buttons
-        btn_frame = tk.Frame(card, bg='#ffffff')
+        btn_frame = tk.Frame(card, bg='#1e293b')
         btn_frame.pack(pady=15)
         
         ttk.Button(btn_frame, text="[GENERATE_TEST]",
@@ -573,23 +581,23 @@ class CompleteCRCGUI:
     
     def create_burst_error_tab(self):
         """Burst error testing tab with light blue theme"""
-        tab = tk.Frame(self.notebook, bg='#e0f2fe', padx=25, pady=25)
+        tab = tk.Frame(self.notebook, bg='#0f172a', padx=25, pady=25)
         self.notebook.add(tab, text="BURST_ERROR")
         
-        card = tk.Frame(tab, bg='#ffffff', relief='flat', borderwidth=1, padx=30, pady=25)
+        card = tk.Frame(tab, bg='#1e293b', relief='flat', borderwidth=1, padx=30, pady=25)
         card.pack(fill=tk.BOTH, expand=True)
         
         # Section header
-        header_section = tk.Frame(card, bg='#ffffff')
+        header_section = tk.Frame(card, bg='#1e293b')
         header_section.pack(fill=tk.X, pady=(0, 20))
         
         tk.Label(header_section, text="[BURST_ERROR_DETECTION]",
                 font=('JetBrains Mono', 16, 'bold'),
-                bg='#ffffff', fg='#2563eb').pack(side=tk.LEFT)
+                bg='#1e293b', fg='#2563eb').pack(side=tk.LEFT)
         
         tk.Label(header_section, text="// Test consecutive bit error detection",
                 font=('JetBrains Mono', 9),
-                bg='#ffffff', fg='#64748b').pack(side=tk.LEFT, padx=(15, 0))
+                bg='#1e293b', fg='#94a3b8').pack(side=tk.LEFT, padx=(15, 0))
         
         # Input data
         self.create_input_field(card, "Binary Data:", "burst_data", "1011001")
@@ -597,13 +605,13 @@ class CompleteCRCGUI:
         # Burst length
         tk.Label(card, text="Burst Error Length:",
                 font=('JetBrains Mono', 10, 'bold'),
-                bg='#ffffff', fg='#1e293b').pack(anchor='w', pady=(15, 6))
+                bg='#1e293b', fg='#f1f5f9').pack(anchor='w', pady=(15, 6))
         
         self.burst_length = tk.Entry(card,
                                     font=('JetBrains Mono', 12),
-                                    bg='#f0f9ff',
-                                    fg='#1e293b',
-                                    insertbackground='#1e293b',
+                                    bg='#0b1120',
+                                    fg='#f1f5f9',
+                                    insertbackground='#f1f5f9',
                                     relief='solid',
                                     borderwidth=1,
                                     width=25)
@@ -613,24 +621,24 @@ class CompleteCRCGUI:
         # Polynomial
         tk.Label(card, text="Generator Polynomial:",
                 font=('JetBrains Mono', 10, 'bold'),
-                bg='#ffffff', fg='#1e293b').pack(anchor='w', pady=(0, 6))
+                bg='#1e293b', fg='#f1f5f9').pack(anchor='w', pady=(0, 6))
         
         # Radio buttons for preset vs custom
         self.burst_poly_mode = tk.StringVar(value="preset")
-        poly_mode_frame = tk.Frame(card, bg='#ffffff')
+        poly_mode_frame = tk.Frame(card, bg='#1e293b')
         poly_mode_frame.pack(anchor='w', pady=(0, 10))
         
         tk.Radiobutton(poly_mode_frame, text="Select Preset", variable=self.burst_poly_mode,
-                      value="preset", bg='#ffffff', fg='#1e293b',
+                      value="preset", bg='#1e293b', fg='#f1f5f9',
                       font=('JetBrains Mono', 9),
                       command=lambda: self.toggle_poly_mode('burst')).pack(side=tk.LEFT, padx=(0, 20))
         tk.Radiobutton(poly_mode_frame, text="Enter Custom", variable=self.burst_poly_mode,
-                      value="custom", bg='#ffffff', fg='#1e293b',
+                      value="custom", bg='#1e293b', fg='#f1f5f9',
                       font=('JetBrains Mono', 9),
                       command=lambda: self.toggle_poly_mode('burst')).pack(side=tk.LEFT)
         
         # Preset dropdown
-        self.burst_poly_preset_frame = tk.Frame(card, bg='#ffffff')
+        self.burst_poly_preset_frame = tk.Frame(card, bg='#1e293b')
         self.burst_poly_preset_frame.pack(anchor='w', pady=(0, 10))
         
         self.burst_poly = tk.StringVar(value="CRC-3 (1101)")
@@ -640,23 +648,23 @@ class CompleteCRCGUI:
                                  state='readonly', width=40)
         self.burst_poly_combo.pack()
         try:
-            self.burst_poly_combo.configure(insertbackground='#1e293b')
+            self.burst_poly_combo.configure(insertbackground='#f1f5f9')
         except:
             pass
         self.burst_poly_combo.bind('<<ComboboxSelected>>', lambda e: self.update_poly('burst'))
         
         # Custom polynomial entry (hidden by default)
-        self.burst_poly_custom_frame = tk.Frame(card, bg='#ffffff')
+        self.burst_poly_custom_frame = tk.Frame(card, bg='#1e293b')
         
         tk.Label(self.burst_poly_custom_frame, text="Custom Polynomial (binary):",
                 font=('JetBrains Mono', 9),
-                bg='#ffffff', fg='#64748b').pack(anchor='w')
+                bg='#1e293b', fg='#94a3b8').pack(anchor='w')
         
         self.burst_poly_entry = tk.Entry(self.burst_poly_custom_frame,
                                          font=('JetBrains Mono', 12),
-                                         bg='#f0f9ff',
-                                         fg='#1e293b',
-                                         insertbackground='#1e293b',
+                                         bg='#0b1120',
+                                         fg='#f1f5f9',
+                                         insertbackground='#f1f5f9',
                                          relief='solid',
                                          borderwidth=1,
                                          width=40)
@@ -667,7 +675,7 @@ class CompleteCRCGUI:
         self.burst_poly_custom_frame.pack_forget()
         
         # Professional buttons
-        btn_frame = tk.Frame(card, bg='#ffffff')
+        btn_frame = tk.Frame(card, bg='#1e293b')
         btn_frame.pack(pady=15)
         
         ttk.Button(btn_frame, text="[TEST_BURST]",
@@ -680,23 +688,23 @@ class CompleteCRCGUI:
     
     def create_polynomial_test_tab(self):
         """Different polynomial testing tab with light blue theme"""
-        tab = tk.Frame(self.notebook, bg='#e0f2fe', padx=25, pady=25)
+        tab = tk.Frame(self.notebook, bg='#0f172a', padx=25, pady=25)
         self.notebook.add(tab, text="POLY_TEST")
         
-        card = tk.Frame(tab, bg='#ffffff', relief='flat', borderwidth=1, padx=30, pady=25)
+        card = tk.Frame(tab, bg='#1e293b', relief='flat', borderwidth=1, padx=30, pady=25)
         card.pack(fill=tk.BOTH, expand=True)
         
         # Section header
-        header_section = tk.Frame(card, bg='#ffffff')
+        header_section = tk.Frame(card, bg='#1e293b')
         header_section.pack(fill=tk.X, pady=(0, 20))
         
         tk.Label(header_section, text="[POLYNOMIAL_COMPARISON]",
                 font=('JetBrains Mono', 16, 'bold'),
-                bg='#ffffff', fg='#2563eb').pack(side=tk.LEFT)
+                bg='#1e293b', fg='#2563eb').pack(side=tk.LEFT)
         
         tk.Label(header_section, text="// Compare different CRC polynomials",
                 font=('JetBrains Mono', 9),
-                bg='#ffffff', fg='#64748b').pack(side=tk.LEFT, padx=(15, 0))
+                bg='#1e293b', fg='#94a3b8').pack(side=tk.LEFT, padx=(15, 0))
         
         # Input data
         self.create_input_field(card, "Binary Data:", "poly_data", "1101011011")
@@ -704,24 +712,24 @@ class CompleteCRCGUI:
         # Polynomial comparison
         tk.Label(card, text="Compare Different Polynomials:",
                 font=('JetBrains Mono', 10, 'bold'),
-                bg='#ffffff', fg='#1e293b').pack(anchor='w', pady=(15, 6))
+                bg='#1e293b', fg='#f1f5f9').pack(anchor='w', pady=(15, 6))
         
         # Radio buttons for preset vs custom
         self.poly_test_mode = tk.StringVar(value="preset")
-        poly_mode_frame = tk.Frame(card, bg='#ffffff')
+        poly_mode_frame = tk.Frame(card, bg='#1e293b')
         poly_mode_frame.pack(anchor='w', pady=(0, 10))
         
         tk.Radiobutton(poly_mode_frame, text="Select Preset", variable=self.poly_test_mode,
-                      value="preset", bg='#ffffff', fg='#1e293b',
+                      value="preset", bg='#1e293b', fg='#f1f5f9',
                       font=('JetBrains Mono', 9),
                       command=lambda: self.toggle_poly_mode('poly_test')).pack(side=tk.LEFT, padx=(0, 20))
         tk.Radiobutton(poly_mode_frame, text="Enter Custom", variable=self.poly_test_mode,
-                      value="custom", bg='#ffffff', fg='#1e293b',
+                      value="custom", bg='#1e293b', fg='#f1f5f9',
                       font=('JetBrains Mono', 9),
                       command=lambda: self.toggle_poly_mode('poly_test')).pack(side=tk.LEFT)
         
         # Preset dropdown
-        self.poly_test_preset_frame = tk.Frame(card, bg='#ffffff')
+        self.poly_test_preset_frame = tk.Frame(card, bg='#1e293b')
         self.poly_test_preset_frame.pack(anchor='w', pady=(0, 10))
         
         self.poly_test_selection = tk.StringVar(value="CRC-3 vs CRC-4")
@@ -730,22 +738,22 @@ class CompleteCRCGUI:
                                  state='readonly', width=40)
         self.poly_test_combo.pack()
         try:
-            self.poly_test_combo.configure(insertbackground='#1e293b')
+            self.poly_test_combo.configure(insertbackground='#f1f5f9')
         except:
             pass
         
         # Custom polynomial entry (hidden by default)
-        self.poly_test_custom_frame = tk.Frame(card, bg='#ffffff')
+        self.poly_test_custom_frame = tk.Frame(card, bg='#1e293b')
         
         tk.Label(self.poly_test_custom_frame, text="First Polynomial (binary):",
                 font=('JetBrains Mono', 9),
-                bg='#ffffff', fg='#64748b').pack(anchor='w')
+                bg='#1e293b', fg='#94a3b8').pack(anchor='w')
         
         self.poly_test_custom1_entry = tk.Entry(self.poly_test_custom_frame,
                                          font=('JetBrains Mono', 12),
-                                         bg='#f0f9ff',
-                                         fg='#1e293b',
-                                         insertbackground='#1e293b',
+                                         bg='#0b1120',
+                                         fg='#f1f5f9',
+                                         insertbackground='#f1f5f9',
                                          relief='solid',
                                          borderwidth=1,
                                          width=40)
@@ -754,13 +762,13 @@ class CompleteCRCGUI:
         
         tk.Label(self.poly_test_custom_frame, text="Second Polynomial (binary):",
                 font=('JetBrains Mono', 9),
-                bg='#ffffff', fg='#64748b').pack(anchor='w')
+                bg='#1e293b', fg='#94a3b8').pack(anchor='w')
         
         self.poly_test_custom2_entry = tk.Entry(self.poly_test_custom_frame,
                                          font=('JetBrains Mono', 12),
-                                         bg='#f0f9ff',
-                                         fg='#1e293b',
-                                         insertbackground='#1e293b',
+                                         bg='#0b1120',
+                                         fg='#f1f5f9',
+                                         insertbackground='#f1f5f9',
                                          relief='solid',
                                          borderwidth=1,
                                          width=40)
@@ -773,13 +781,13 @@ class CompleteCRCGUI:
         # Error injection
         tk.Label(card, text="Error Positions:",
                 font=('JetBrains Mono', 10, 'bold'),
-                bg='#ffffff', fg='#1e293b').pack(anchor='w', pady=(0, 6))
+                bg='#1e293b', fg='#f1f5f9').pack(anchor='w', pady=(0, 6))
         
         self.poly_errors_entry = tk.Entry(card,
                                          font=('JetBrains Mono', 12),
-                                         bg='#f0f9ff',
-                                         fg='#1e293b',
-                                         insertbackground='#1e293b',
+                                         bg='#0b1120',
+                                         fg='#f1f5f9',
+                                         insertbackground='#f1f5f9',
                                          relief='solid',
                                          borderwidth=1,
                                          width=35)
@@ -787,7 +795,7 @@ class CompleteCRCGUI:
         self.poly_errors_entry.insert(0, "3 7")
         
         # Professional buttons
-        btn_frame = tk.Frame(card, bg='#ffffff')
+        btn_frame = tk.Frame(card, bg='#1e293b')
         btn_frame.pack(pady=15)
         
         ttk.Button(btn_frame, text="[COMPARE_POLY]",
@@ -800,30 +808,30 @@ class CompleteCRCGUI:
     
     def create_all_scenarios_tab(self):
         """All scenarios demo tab with light blue theme"""
-        tab = tk.Frame(self.notebook, bg='#e0f2fe', padx=25, pady=25)
+        tab = tk.Frame(self.notebook, bg='#0f172a', padx=25, pady=25)
         self.notebook.add(tab, text="ALL_SCENARIOS")
         
-        card = tk.Frame(tab, bg='#ffffff', relief='flat', borderwidth=1, padx=30, pady=25)
+        card = tk.Frame(tab, bg='#1e293b', relief='flat', borderwidth=1, padx=30, pady=25)
         card.pack(fill=tk.BOTH, expand=True)
         
         # Section header
-        header_section = tk.Frame(card, bg='#ffffff')
+        header_section = tk.Frame(card, bg='#1e293b')
         header_section.pack(fill=tk.X, pady=(0, 20))
         
         tk.Label(header_section, text="[COMPLETE_DEMONSTRATION]",
                 font=('JetBrains Mono', 16, 'bold'),
-                bg='#ffffff', fg='#2563eb').pack(side=tk.LEFT)
+                bg='#1e293b', fg='#2563eb').pack(side=tk.LEFT)
         
         tk.Label(header_section, text="// Run all predefined test scenarios",
                 font=('JetBrains Mono', 9),
-                bg='#ffffff', fg='#64748b').pack(side=tk.LEFT, padx=(15, 0))
+                bg='#1e293b', fg='#94a3b8').pack(side=tk.LEFT, padx=(15, 0))
         
         tk.Label(card, text="Comprehensive CRC error detection demonstration:",
                 font=('JetBrains Mono', 10),
-                bg='#ffffff', fg='#64748b').pack(anchor='w', pady=(0, 20))
+                bg='#1e293b', fg='#94a3b8').pack(anchor='w', pady=(0, 20))
         
         # Professional scenarios list with enhanced styling
-        scenarios_frame = tk.Frame(card, bg='#f0f9ff', padx=20, pady=20)
+        scenarios_frame = tk.Frame(card, bg='#0b1120', padx=20, pady=20)
         scenarios_frame.pack(fill=tk.X, pady=(0, 25))
         
         scenarios = [
@@ -838,11 +846,11 @@ class CompleteCRCGUI:
         for i, scenario in enumerate(scenarios):
             scenario_label = tk.Label(scenarios_frame, text=scenario,
                     font=('JetBrains Mono', 11),
-                    bg='#f1f5f9', fg='#10b981')
+                    bg='#f1f5f9', fg='#34d399')
             scenario_label.pack(anchor='w', pady=6)
         
         # Professional buttons
-        btn_frame = tk.Frame(card, bg='#ffffff')
+        btn_frame = tk.Frame(card, bg='#1e293b')
         btn_frame.pack(pady=15)
         
         ttk.Button(btn_frame, text="[RUN_ALL_SCENARIOS]",
@@ -857,14 +865,14 @@ class CompleteCRCGUI:
         """Create enhanced labeled input field with professional light theme"""
         tk.Label(parent, text=label_text,
                 font=('JetBrains Mono', 10, 'bold'),
-                bg='#ffffff', fg='#1e293b').pack(anchor='w', pady=(12, 6))
+                bg='#1e293b', fg='#f1f5f9').pack(anchor='w', pady=(12, 6))
         
         # Use standard Entry for cursor color control
         entry = tk.Entry(parent, 
                         font=('JetBrains Mono', 12),
-                        bg='#f0f9ff',
-                        fg='#1e293b',
-                        insertbackground='#1e293b',
+                        bg='#0b1120',
+                        fg='#f1f5f9',
+                        insertbackground='#f1f5f9',
                         relief='solid',
                         borderwidth=1,
                         width=50)
@@ -876,36 +884,43 @@ class CompleteCRCGUI:
     
     def create_results_panel(self, parent):
         """Create enhanced results display panel with light blue theme"""
-        results_frame = tk.Frame(parent, bg='#ffffff', relief='flat', borderwidth=1, padx=25, pady=25)
+        results_frame = tk.Frame(parent, bg='#1e293b', relief='flat', borderwidth=1, padx=25, pady=25)
         results_frame.pack(fill=tk.BOTH, expand=True, pady=(12, 0))
         
         # Professional header with light blue theme
-        header_frame = tk.Frame(results_frame, bg='#f0f9ff', relief='flat', borderwidth=0)
+        header_frame = tk.Frame(results_frame, bg='#0b1120', relief='flat', borderwidth=0)
         header_frame.pack(fill=tk.X, pady=(0, 12))
         
         # Title section with professional styling
-        title_section = tk.Frame(header_frame, bg='#f0f9ff')
+        title_section = tk.Frame(header_frame, bg='#0b1120')
         title_section.pack(side=tk.LEFT, padx=15, pady=10)
         
         tk.Label(title_section, text="[SIMULATION_RESULTS]",
                 font=('JetBrains Mono', 14, 'bold'),
-                bg='#f0f9ff', fg='#3b82f6').pack(anchor='w')
+                bg='#0b1120', fg='#38bdf8').pack(anchor='w')
         
         tk.Label(title_section, text="// Long division format with step-by-step analysis",
                 font=('JetBrains Mono', 9),
-                bg='#f0f9ff', fg='#64748b').pack(anchor='w', pady=(2, 0))
+                bg='#0b1120', fg='#94a3b8').pack(anchor='w', pady=(2, 0))
         
-        # Professional status indicator
-        self.results_status = tk.Label(header_frame, text="[READY]",
+        # Clear button and status indicator in results header
+        right_controls = tk.Frame(header_frame, bg='#0b1120')
+        right_controls.pack(side=tk.RIGHT, padx=15, pady=10)
+
+        ttk.Button(right_controls, text="Clear Results",
+                   style='Secondary.TButton',
+                   command=self.clear_results).pack(side=tk.RIGHT, padx=(10, 0))
+
+        self.results_status = tk.Label(right_controls, text="[READY]",
                                     font=('JetBrains Mono', 10, 'bold'),
-                                    bg='#f0f9ff', fg='#64748b')
-        self.results_status.pack(side=tk.RIGHT, padx=20, pady=10)
+                                    bg='#0b1120', fg='#94a3b8')
+        self.results_status.pack(side=tk.RIGHT, padx=(0, 5))
         
         # Professional results text with code-like appearance
         self.results_text = scrolledtext.ScrolledText(results_frame,
                                                      font=('JetBrains Mono', 10),
-                                                     bg='#f0f9ff',
-                                                     fg='#1e293b',
+                                                     bg='#0b1120',
+                                                     fg='#f1f5f9',
                                                      wrap=tk.WORD,
                                                      height=30,
                                                      padx=20,
@@ -915,13 +930,13 @@ class CompleteCRCGUI:
         self.results_text.pack(fill=tk.BOTH, expand=True)
         
         # Professional text styling with code syntax highlighting colors
-        self.results_text.tag_config('success', foreground='#10b981', font=('JetBrains Mono', 10, 'bold'))
-        self.results_text.tag_config('error', foreground='#ef4444', font=('JetBrains Mono', 10, 'bold'))
-        self.results_text.tag_config('header', font=('JetBrains Mono', 11, 'bold'), foreground='#3b82f6')
-        self.results_text.tag_config('step', font=('JetBrains Mono', 10, 'bold'), foreground='#8b5cf6')
-        self.results_text.tag_config('info', foreground='#64748b', font=('JetBrains Mono', 10))
-        self.results_text.tag_config('warning', foreground='#f59e0b', font=('JetBrains Mono', 10, 'bold'))
-        self.results_text.tag_config('division', foreground='#1e293b', font=('JetBrains Mono', 10))
+        self.results_text.tag_config('success', foreground='#34d399', font=('JetBrains Mono', 10, 'bold'))
+        self.results_text.tag_config('error', foreground='#f87171', font=('JetBrains Mono', 10, 'bold'))
+        self.results_text.tag_config('header', font=('JetBrains Mono', 11, 'bold'), foreground='#38bdf8')
+        self.results_text.tag_config('step', font=('JetBrains Mono', 10, 'bold'), foreground='#a78bfa')
+        self.results_text.tag_config('info', foreground='#94a3b8', font=('JetBrains Mono', 10))
+        self.results_text.tag_config('warning', foreground='#fbbf24', font=('JetBrains Mono', 10, 'bold'))
+        self.results_text.tag_config('division', foreground='#f1f5f9', font=('JetBrains Mono', 10))
     
     def center_window(self):
         """Center window on screen"""
@@ -1227,7 +1242,7 @@ class CompleteCRCGUI:
         
         for name, data, errors in scenarios:
             result = self.simulator.demonstrate_transmission(data, errors, show_steps=True)
-            self.display_results(result['steps'], result['is_valid'], append=True)
+            self.display_results(result['steps'], result['is_valid'], append=False)
     
     def run_simulation(self, data, errors, test_name):
         """Run simulation with detailed steps"""
@@ -1266,11 +1281,11 @@ class CompleteCRCGUI:
         
         # Update status
         if is_valid:
-            self.results_status.config(text="[VALID]", fg='#10b981')
-            self.header_status.config(text="[VALID]", fg='#10b981')
+            self.results_status.config(text="[VALID]", fg='#34d399')
+            self.header_status.config(text="[VALID]", fg='#34d399')
         else:
-            self.results_status.config(text="[ERROR_DETECTED]", fg='#ef4444')
-            self.header_status.config(text="[ERROR_DETECTED]", fg='#ef4444')
+            self.results_status.config(text="[ERROR_DETECTED]", fg='#f87171')
+            self.header_status.config(text="[ERROR_DETECTED]", fg='#f87171')
     
     def clear_field(self, mode):
         """Clear specific field"""
@@ -1315,8 +1330,8 @@ class CompleteCRCGUI:
     def clear_results(self):
         """Clear results panel with technical format"""
         self.results_text.delete(1.0, tk.END)
-        self.results_status.config(text="[READY]", fg='#64748b')
-        self.header_status.config(text="[SYSTEM_READY]", fg='#10b981')
+        self.results_status.config(text="[READY]", fg='#94a3b8')
+        self.header_status.config(text="[SYSTEM_READY]", fg='#34d399')
 
 
 def main():
